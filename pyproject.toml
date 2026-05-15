@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ethiopia-job-market-eda"
+version = "0.1.0"
+description = "Exploratory data analysis pipeline for Ethiopia job-market postings."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "beautifulsoup4",
+  "lxml",
+  "matplotlib",
+  "numpy",
+  "pandas",
+  "requests",
+  "seaborn",
+  "tqdm",
+]
+
+[project.scripts]
+ethiopia-job-market-eda = "ethiopia_job_market_eda.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
