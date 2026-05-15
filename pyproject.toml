@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "ethiopia-job-market-eda"
 version = "0.1.0"
-description = "Exploratory data analysis pipeline for Ethiopia job-market postings."
+description = "Web scraper and EDA pipeline for ETCareers job-market trends in Ethiopia."
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [

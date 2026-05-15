@@ -10,6 +10,7 @@ import seaborn as sns
 
 from .config import FIGURES_DIR
 from .eda import monthly_posting_trend, top_values
+from .text_processing import add_text_features, skill_frequency
 
 sns.set_theme(style="whitegrid", palette="Set2")
 
@@ -51,6 +52,20 @@ def plot_monthly_trend(df: pd.DataFrame, filename: str = "monthly_posting_trend.
     return _save_current_figure(FIGURES_DIR / filename)
 
 
+def plot_skill_frequency(df: pd.DataFrame, filename: str = "skill_frequency.png", n: int = 15) -> Path | None:
+    """Create a bar chart for regex-extracted skill frequency."""
+    table = skill_frequency(add_text_features(df)).head(n)
+    if table.empty:
+        return None
+
+    plt.figure(figsize=(10, 6))
+    sns.barplot(data=table, x="count", y="skill", hue="skill", legend=False)
+    plt.title("Most Frequent Skills in Job Descriptions")
+    plt.xlabel("Number of mentions")
+    plt.ylabel("")
+    return _save_current_figure(FIGURES_DIR / filename)
+
+
 def create_standard_figures(df: pd.DataFrame) -> list[Path]:
     """Create the standard figure set for the project report."""
     outputs = [
@@ -59,5 +74,6 @@ def create_standard_figures(df: pd.DataFrame) -> list[Path]:
         plot_top_values(df, "category", "Top Job Categories", "top_categories.png"),
         plot_top_values(df, "experience_level", "Experience Level Demand", "experience_levels.png"),
         plot_monthly_trend(df),
+        plot_skill_frequency(df),
     ]
     return [path for path in outputs if path is not None]

@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import pandas as pd
 
+from .text_processing import add_text_features, skill_frequency
+
 
 def top_values(df: pd.DataFrame, column: str, n: int = 10) -> pd.DataFrame:
     """Return the most frequent values in a column."""
@@ -35,6 +37,7 @@ def monthly_posting_trend(df: pd.DataFrame) -> pd.DataFrame:
 
 def build_summary_tables(df: pd.DataFrame) -> dict[str, pd.DataFrame]:
     """Build the core summary tables used in the report."""
+    enriched = add_text_features(df)
     return {
         "top_locations": top_values(df, "location"),
         "top_companies": top_values(df, "company"),
@@ -42,4 +45,5 @@ def build_summary_tables(df: pd.DataFrame) -> dict[str, pd.DataFrame]:
         "job_types": top_values(df, "job_type"),
         "experience_levels": top_values(df, "experience_level"),
         "monthly_posting_trend": monthly_posting_trend(df),
+        "skill_frequency": skill_frequency(enriched),
     }

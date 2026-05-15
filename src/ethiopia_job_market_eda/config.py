@@ -11,6 +11,7 @@ FIGURES_DIR = REPORTS_DIR / "figures"
 
 RAW_JOBS_FILE = RAW_DATA_DIR / "ethiopia_jobs_raw.csv"
 CLEAN_JOBS_FILE = PROCESSED_DATA_DIR / "ethiopia_jobs_clean.csv"
+DEFAULT_SOURCE_NAME = "etcareers"
 
 EXPECTED_COLUMNS = [
     "title",

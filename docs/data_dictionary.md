@@ -15,6 +15,11 @@ This project uses one row per job posting. The preferred raw file is `data/raw/e
 | `description` | text | Main job description, responsibilities, qualifications, or combined posting text. |
 | `source` | text | Website, job board, or collection source. |
 | `url` | text | Original posting URL. Used as the first duplicate-removal key. |
+| `skills` | list | Regex-extracted skills from the job description. Generated during text processing. |
+| `skill_count` | number | Count of extracted skills for a posting. Generated during text processing. |
+| `min_years_experience` | number | First numeric years-of-experience requirement found in the description. |
+
+For this project, the primary source is `etcareers.com`.
 
 ## Cleaning Rules
 
